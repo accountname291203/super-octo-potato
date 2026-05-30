@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     style="position:fixed;top:0;left:0;width:100%;height:100%;display:block;">
+
+  <title>Savan Music</title>
+
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <body xmlns="http://www.w3.org/1999/xhtml"
+          style="margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;">
+      <iframe id="f"
+              style="position:fixed;top:0;left:0;width:100vw;height:100vh;border:none;display:block;">
+      </iframe>
+    </body>
+  </foreignObject>
+
+  <script type="text/javascript">
+  <![CDATA[
+  (function() {
+
+    document.title = "Savan Music";
+
+    // Auto-detect repo from current URL
+    var loc = window.location.href;
+    var user = "", repo = "", branch = "main";
+
+    // jsdelivr: cdn.jsdelivr.net/gh/user/repo@branch/file
+    var m = loc.match(/jsdelivr\.net\/gh\/([^\/]+)\/([^@\/]+)/);
+    if (m) { user = m[1]; repo = m[2]; }
+
+    // githack: raw.githack.com/user/repo/branch/file
+    if (!user) {
+      m = loc.match(/githack\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)/);
+      if (m) { user = m[1]; repo = m[2]; branch = m[3]; }
+    }
+
+    // statically: cdn.statically.io/gh/user/repo@branch/file
+    if (!user) {
+      m = loc.match(/statically\.io\/gh\/([^\/]+)\/([^@\/]+)/);
+      if (m) { user = m[1]; repo = m[2]; }
+    }
+
+    // raw.githubusercontent.com/user/repo/branch/file
+    if (!user) {
+      m = loc.match(/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)/);
+      if (m) { user = m[1]; repo = m[2]; branch = m[3]; }
+    }
+
+    // github.io: user.github.io/repo/file
+    if (!user) {
+      m = loc.match(/([^\/]+)\.github\.io\/([^\/]+)/);
+      if (m) { user = m[1]; repo = m[2]; }
+    }
+
+    var frame = document.getElementById("f");
+
+    if (user && repo) {
+      // Use raw.githack.com directly as iframe src - this gives a real origin
+      // so CORS/fetch requests from the page will work properly
+      frame.src = "https://raw.githack.com/" + user + "/" + repo + "/" + branch + "/index.html";
+    }
+
+  }());
+  ]]>
+  </script>
+
+</svg>
